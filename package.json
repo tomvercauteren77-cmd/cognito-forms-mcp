@@ -1,0 +1,22 @@
+{
+  "name": "cognito-forms-mcp",
+  "version": "1.0.0",
+  "description": "Local MCP server (stdio) for the Cognito Forms OData feed and REST API",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "cognito-forms-mcp": "server.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "inspect": "npx @modelcontextprotocol/inspector node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}
