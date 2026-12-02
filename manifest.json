@@ -1,0 +1,74 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/dist/mcpb-manifest-v0.3.schema.json",
+  "manifest_version": "0.3",
+  "name": "cognito-forms-mcp",
+  "display_name": "Cognito Forms",
+  "version": "1.0.0",
+  "description": "Query Cognito Forms entries through the OData feed and REST API.",
+  "long_description": "Read your Cognito Forms data from Claude: discover OData feeds and fields, query entries with $filter/$select/$expand/$orderby/$top/$count, list forms, read schemas, entries and files. Create/update/delete tools are disabled unless you enable writes in the settings.",
+  "author": { "name": "Tom Vercauteren" },
+  "license": "MIT",
+  "keywords": ["cognito forms", "odata", "forms", "entries"],
+  "server": {
+    "type": "node",
+    "entry_point": "server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server.js"],
+      "env": {
+        "COGNITO_API_KEY": "${user_config.api_key}",
+        "COGNITO_ALLOW_WRITES": "${user_config.allow_writes}",
+        "COGNITO_BASE_URL": "${user_config.base_url}",
+        "COGNITO_ODATA_PATH": "${user_config.odata_path}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "odata_list_entity_sets", "description": "List the OData feeds available to the API key" },
+    { "name": "odata_get_metadata", "description": "Get OData $metadata (entity types and fields)" },
+    { "name": "odata_query", "description": "Query an OData feed with $filter, $select, $expand, $orderby, $top, $skip, $count" },
+    { "name": "odata_get_next_page", "description": "Fetch an @odata.nextLink page" },
+    { "name": "cognito_list_forms", "description": "List forms" },
+    { "name": "cognito_get_form_schema", "description": "Get a form's JSON schema" },
+    { "name": "cognito_get_entry", "description": "Get one entry" },
+    { "name": "cognito_get_file", "description": "Download a file by id" },
+    { "name": "cognito_create_entry", "description": "Create an entry (requires writes enabled)" },
+    { "name": "cognito_update_entry", "description": "Update an entry (requires writes enabled)" },
+    { "name": "cognito_delete_entry", "description": "Delete an entry (requires writes enabled)" },
+    { "name": "cognito_rest_request", "description": "Raw request to any Cognito Forms API path" }
+  ],
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "API key",
+      "description": "Cognito Forms API key (Organization Settings > Integrations > API Keys).",
+      "sensitive": true,
+      "required": true
+    },
+    "allow_writes": {
+      "type": "boolean",
+      "title": "Allow create/update/delete",
+      "description": "Enable tools that create, change or delete entries.",
+      "default": false,
+      "required": false
+    },
+    "base_url": {
+      "type": "string",
+      "title": "API base URL",
+      "description": "Leave as is unless Cognito Forms tells you otherwise.",
+      "default": "https://www.cognitoforms.com/api",
+      "required": false
+    },
+    "odata_path": {
+      "type": "string",
+      "title": "OData path",
+      "description": "Path of the OData service below the base URL.",
+      "default": "odata",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": ["win32", "darwin", "linux"],
+    "runtimes": { "node": ">=18.0.0" }
+  }
+}
