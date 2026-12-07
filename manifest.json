@@ -8,6 +8,7 @@
   "long_description": "Read your Cognito Forms data from Claude: discover OData feeds and fields, query entries with $filter/$select/$expand/$orderby/$top/$count, list forms, read schemas, entries and files. Create/update/delete tools are disabled unless you enable writes in the settings.",
   "author": { "name": "Tom Vercauteren" },
   "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/tomvercauteren77-cmd/cognito-forms-mcp" },
   "keywords": ["cognito forms", "odata", "forms", "entries"],
   "server": {
     "type": "node",

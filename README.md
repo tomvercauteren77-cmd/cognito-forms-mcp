@@ -23,7 +23,7 @@ Requests can go only to the host in `COGNITO_BASE_URL`. The server retries autom
 
 ## Easiest: one-click install (.mcpb)
 
-1. Download `cognito-forms.mcpb` from this folder.
+1. Download `cognito-forms.mcpb` from the [latest release](https://github.com/tomvercauteren77-cmd/cognito-forms-mcp/releases/latest) (it is also in the repo root).
 2. Double-click it (or drag it onto Claude Desktop → Settings → Extensions) and click **Install**.
 3. Paste your Cognito Forms API key when asked. Turn on "Allow create/update/delete" only if you need it.
 
@@ -38,7 +38,7 @@ npx @anthropic-ai/mcpb pack . cognito-forms.mcpb
 ## Manual setup on Windows
 
 1. Install **Node.js 18+** (LTS) from https://nodejs.org, or run `winget install OpenJS.NodeJS.LTS`.
-2. Copy this folder somewhere, e.g. `C:\mcp\cognito-forms-mcp`, then in PowerShell:
+2. Clone or download this repo, e.g. to `C:\mcp\cognito-forms-mcp`, then in PowerShell:
    ```powershell
    cd C:\mcp\cognito-forms-mcp
    npm install
