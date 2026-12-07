@@ -23,7 +23,7 @@ Requests can go only to the host in `COGNITO_BASE_URL`. The server retries autom
 
 ## Easiest: one-click install (.mcpb)
 
-1. Download `cognito-forms.mcpb` from the [latest release](https://github.com/tomvercauteren77-cmd/cognito-forms-mcp/releases/latest) (it is also in the repo root).
+1. Download [`cognito-forms.mcpb`](https://github.com/tomvercauteren77-cmd/cognito-forms-mcp/raw/main/cognito-forms.mcpb) from the repo root.
 2. Double-click it (or drag it onto Claude Desktop → Settings → Extensions) and click **Install**.
 3. Paste your Cognito Forms API key when asked. Turn on "Allow create/update/delete" only if you need it.
 
